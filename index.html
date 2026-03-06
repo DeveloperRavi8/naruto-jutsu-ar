@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Naruto Jutsu Player — Perform Naruto-style jutsu using webcam and hand gestures in real-time augmented reality." />
+  <title>Naruto Jutsu Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== Launch Screen ========== -->
+  <div id="launch-screen">
+    <h1>Naruto Jutsu Player</h1>
+    <p class="subtitle">Activate your chakra</p>
+    <button id="start-btn">Start Camera</button>
+  </div>
+
+  <!-- ========== Error Screen ========== -->
+  <div id="error-screen">
+    <div class="error-icon">⚠️</div>
+    <p id="error-msg">Something went wrong.</p>
+    <button id="retry-btn">Retry</button>
+  </div>
+
+  <!-- ========== Webcam Video (hidden) ========== -->
+  <video id="video-el" playsinline autoplay muted></video>
+
+  <!-- ========== Webcam Mirror Canvas ========== -->
+  <canvas id="webcam-canvas"></canvas>
+
+  <!-- ========== Three.js AR Overlay ========== -->
+  <canvas id="threejs-canvas"></canvas>
+
+  <!-- ========== Screen Flash ========== -->
+  <div id="screen-flash"></div>
+
+  <!-- ========== HUD ========== -->
+  <div id="fps-counter" class="hud">-- FPS</div>
+
+  <div id="instructions-panel" class="hud">
+    <div class="inst-title">Gestures</div>
+    <span class="key">Open right hand</span> → Rasengan<br/>
+    <span class="key">Hands together</span> → Chidori<br/>
+    <span class="key">Fist + open pose</span> → Fireball<br/>
+    <span class="key">Cross hands</span> → Shadow Clone<br/>
+    <span class="key">Two fingers near eye</span> → Sharingan<br/>
+    <span class="key">Hold longer</span> → Mangekyo<br/>
+    <span class="key">Eye focus (R)</span> → Amaterasu<br/>
+    <span class="key">Hands above head</span> → Susanoo
+  </div>
+
+  <div id="jutsu-name" class="hud"></div>
+
+  <!-- ========== CDN Libraries ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+
+  <!-- ========== App ========== -->
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

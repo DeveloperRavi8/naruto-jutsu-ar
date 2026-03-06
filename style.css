@@ -1,0 +1,243 @@
+/* ============================================
+   NARUTO JUTSU PLAYER — Styles
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap');
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --naruto-orange: #ff6a00;
+  --naruto-gold: #ffb347;
+  --chakra-blue: #00bfff;
+  --sharingan-red: #e00;
+  --susanoo-purple: #9b30ff;
+  --amaterasu-black: #1a1a2e;
+  --dark-bg: #0a0a0f;
+  --panel-bg: rgba(10, 10, 20, 0.75);
+  --text-primary: #f0f0f5;
+  --text-dim: rgba(240, 240, 245, 0.55);
+  --font: 'Outfit', sans-serif;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--dark-bg);
+  font-family: var(--font);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Launch Screen ---------- */
+#launch-screen {
+  position: fixed; inset: 0;
+  z-index: 1000;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #1a1028 0%, #0a0a0f 70%);
+  transition: opacity .6s ease, visibility .6s ease;
+}
+#launch-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+#launch-screen h1 {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--naruto-orange), var(--naruto-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 40px rgba(255, 106, 0, .35);
+  margin-bottom: .25em;
+}
+
+#launch-screen .subtitle {
+  font-size: clamp(.9rem, 2vw, 1.3rem);
+  font-weight: 300;
+  color: var(--text-dim);
+  margin-bottom: 2.5em;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#start-btn {
+  position: relative;
+  padding: .9em 2.6em;
+  font-family: var(--font);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--naruto-orange), #e05500);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .3s;
+  box-shadow: 0 0 24px rgba(255, 106, 0, .3), inset 0 1px 0 rgba(255,255,255,.15);
+}
+#start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 106, 0, .55), inset 0 1px 0 rgba(255,255,255,.15);
+}
+#start-btn::after {
+  content: '';
+  position: absolute; inset: -2px;
+  border-radius: 8px;
+  background: conic-gradient(from var(--glow-angle, 0deg), transparent 60%, var(--naruto-orange) 100%);
+  z-index: -1;
+  animation: btn-glow 3s linear infinite;
+  opacity: .5;
+}
+@keyframes btn-glow { to { --glow-angle: 360deg; } }
+@property --glow-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+/* ---------- Error Screen ---------- */
+#error-screen {
+  position: fixed; inset: 0;
+  z-index: 1100;
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--dark-bg);
+}
+#error-screen.visible { display: flex; }
+
+#error-screen .error-icon {
+  font-size: 3rem;
+  margin-bottom: .6em;
+  animation: flicker 1.5s ease-in-out infinite alternate;
+}
+@keyframes flicker { 0%{opacity:.6} 100%{opacity:1} }
+
+#error-screen p {
+  font-size: 1.15rem;
+  color: var(--text-dim);
+  text-align: center;
+  max-width: 26em;
+  line-height: 1.6;
+  margin-bottom: 1.8em;
+}
+
+#retry-btn {
+  padding: .7em 2em;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--sharingan-red);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s;
+}
+#retry-btn:hover { background: #ff2233; }
+
+/* ---------- Video / Canvas Stack ---------- */
+#video-el { display: none; }
+
+#webcam-canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transform: scaleX(-1);
+}
+
+#threejs-canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+/* ---------- HUD ---------- */
+.hud { position: fixed; z-index: 50; pointer-events: none; }
+
+/* FPS Counter */
+#fps-counter {
+  top: 16px; right: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--chakra-blue);
+  background: var(--panel-bg);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 191, 255, .15);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Instructions */
+#instructions-panel {
+  bottom: 20px; left: 20px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(10px);
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.06);
+  max-width: 300px;
+  font-size: .72rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+#instructions-panel .inst-title {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--naruto-orange);
+  margin-bottom: 6px;
+}
+#instructions-panel span.key {
+  color: var(--chakra-blue);
+  font-weight: 600;
+}
+
+/* Jutsu Name Popup */
+#jutsu-name {
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .25s ease;
+  text-shadow: 0 0 30px currentColor, 0 0 60px currentColor;
+  pointer-events: none;
+}
+#jutsu-name.show { opacity: 1; animation: jutsu-pop .5s ease-out; }
+@keyframes jutsu-pop {
+  0%   { transform: translate(-50%,-50%) scale(.6); opacity: 0; }
+  60%  { transform: translate(-50%,-50%) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%,-50%) scale(1);   opacity: 1; }
+}
+
+/* Jutsu-specific name colors */
+#jutsu-name.rasengan   { color: var(--chakra-blue); }
+#jutsu-name.chidori    { color: #00ffff; }
+#jutsu-name.fireball   { color: var(--naruto-orange); }
+#jutsu-name.clone      { color: #ccc; }
+#jutsu-name.sharingan  { color: var(--sharingan-red); }
+#jutsu-name.mangekyo   { color: #ff0044; }
+#jutsu-name.amaterasu  { color: #9b30ff; }
+#jutsu-name.susanoo    { color: var(--susanoo-purple); }
+
+/* Screen flash */
+#screen-flash {
+  position: fixed; inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .1s;
+}
+#screen-flash.flash {
+  opacity: 1;
+  animation: flash-fade .3s ease-out forwards;
+}
+@keyframes flash-fade { to { opacity: 0; } }
